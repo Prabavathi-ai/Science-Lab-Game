@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060b18">
+  <title>G0378 | Science Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard" id="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">⚗️</span>
+        <div>
+          <h2>SCIENCE LAB</h2>
+          <small>VIRTUAL EXPERIMENT CENTER</small>
+        </div>
+      </div>
+      <span class="online">● SYSTEM ONLINE</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="tag">✦ INTERACTIVE LEARNING EXPERIENCE</span>
+        <h1>DISCOVER.<br><span>EXPERIMENT.</span><br>EXPLORE.</h1>
+        <p>Welcome to your virtual science laboratory! Collect materials, combine chemicals and solve exciting scientific puzzles.</p>
+
+        <button class="start-btn" onclick="showLevels()">
+          START EXPERIMENT →
+        </button>
+
+        <div class="stats">
+          <div><strong>05</strong><small>LEVELS</small></div>
+          <div><strong>∞</strong><small>DISCOVERIES</small></div>
+          <div><strong>01</strong><small>SCIENTIST</small></div>
+        </div>
+      </div>
+
+      <div class="lab-art">
+        <div class="orbit"></div>
+        <div class="big-flask">⚗️</div>
+        <span class="float f1">🧪</span>
+        <span class="float f2">🔬</span>
+        <span class="float f3">🧬</span>
+        <span class="float f4">✨</span>
+        <div class="ready">● LAB ENVIRONMENT READY</div>
+      </div>
+    </section>
+
+    <section class="levels-section" id="levels">
+      <div class="section-title">
+        <div>
+          <span class="tag">YOUR JOURNEY STARTS HERE</span>
+          <h2>Choose Your Mission</h2>
+        </div>
+        <span class="mission-count">05 MISSIONS</span>
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+    </section>
+
+    <footer>G0378 SCIENCE LAB | LEARN • MIX • DISCOVER</footer>
+  </div>
+
+  <main class="game-screen hidden" id="gameScreen">
+    <header class="game-header">
+      <div>
+        <span class="tag">VIRTUAL LABORATORY</span>
+        <h2 id="levelTitle">LEVEL 1</h2>
+      </div>
+      <button class="secondary-btn" onclick="backToDashboard()">← Dashboard</button>
+    </header>
+
+    <div class="hud">
+      <div>⭐ SCORE <strong id="score">0</strong></div>
+      <div>❤️ LIVES <strong id="lives">3</strong></div>
+      <div>⏱ TIME <strong id="timer">60</strong></div>
+      <div>🎯 TARGETS <strong id="targetCount">0/1</strong></div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="900" height="500"></canvas>
+    </div>
+
+    <div class="instruction-panel">
+      <h3>🧬 YOUR MISSION</h3>
+      <p id="instructions">Choose a mission to begin.</p>
+      <p id="inventory">Inventory: Empty</p>
+    </div>
+
+    <div class="control-panel">
+      <h3>🎮 HOW TO PLAY</h3>
+      <p class="control-subtitle">Click and hold a direction button, or use your keyboard.</p>
+
+      <div class="control-layout">
+        <div class="movement-pad">
+          <button class="move-btn" data-key="ArrowUp">W<br>⬆️</button>
+          <div class="middle-row">
+            <button class="move-btn" data-key="ArrowLeft">A<br>⬅️</button>
+            <button class="move-btn" data-key="ArrowDown">S<br>⬇️</button>
+            <button class="move-btn" data-key="ArrowRight">D<br>➡️</button>
+          </div>
+        </div>
+
+        <div class="action-controls">
+          <button class="space-btn" onclick="interact()">
+            SPACE<span>🧪 MIX MATERIALS</span>
+          </button>
+          <button class="secondary-btn" onclick="restartGame()">↻ RESTART LEVEL</button>
+        </div>
+      </div>
+
+      <div class="control-guide">
+        <span>⬆️ W – Move Up</span>
+        <span>⬅️ A – Move Left</span>
+        <span>⬇️ S – Move Down</span>
+        <span>➡️ D – Move Right</span>
+        <span>🧪 SPACE – Mix</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="tutorial-screen hidden" id="tutorialScreen">
+    <div class="tutorial-card">
+      <span class="tutorial-label">WELCOME TO SCIENCE LAB</span>
+      <div class="tutorial-icon">👩‍🔬</div>
+      <h1 id="tutorialTitle">Ready, Scientist?</h1>
+      <p id="tutorialDescription">Complete experiments by collecting and combining materials.</p>
+
+      <div class="tutorial-steps">
+        <div class="tutorial-step">
+          <span>🎮</span>
+          <div><strong>MOVE</strong><small>Use W, A, S, D, arrow keys or click the direction buttons.</small></div>
+        </div>
+        <div class="tutorial-step">
+          <span>💧</span>
+          <div><strong>COLLECT</strong><small>Move your scientist over both required materials.</small></div>
+        </div>
+        <div class="tutorial-step">
+          <span>⚗️</span>
+          <div><strong>COMBINE</strong><small>Go to the centre mixing station and press SPACE.</small></div>
+        </div>
+        <div class="tutorial-step">
+          <span>🎯</span>
+          <div><strong>COMPLETE</strong><small>Carry your mixture to the active target.</small></div>
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="launchTutorialLevel()">LET'S START EXPERIMENT →</button>
+      <p class="tutorial-tip">TIP: Avoid red hazards and protect your 3 lives!</p>
+    </div>
+  </div>
+
+  <div class="result-screen hidden" id="resultScreen">
+    <div class="result-card">
+      <div id="resultIcon">🏆</div>
+      <h1 id="resultTitle">MISSION COMPLETE!</h1>
+      <p id="resultMessage"></p>
+      <h3 id="resultScore"></h3>
+      <button class="start-btn" id="resultButton" onclick="resultAction()">NEXT LEVEL →</button>
+      <button class="secondary-btn" onclick="backToDashboard()">DASHBOARD</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
